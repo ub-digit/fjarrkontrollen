@@ -16,6 +16,7 @@ Router.map(function() {
     this.route('settings', { path: 'admin' }, function() {
       this.route('templates', { path: 'templates'});
       this.route('users', {path: 'users'});
+      this.route('pickup-locations', { path: 'pickup-locations' });
     });
     this.route('user', { path: 'user' });
   });
