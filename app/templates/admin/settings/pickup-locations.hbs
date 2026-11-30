@@ -1,0 +1,31 @@
+<div class="container-fluid">
+  <h2>Avhämtningsbibliotek</h2>
+  <table class="table table-striped">
+    <thead class="thead-dark">
+      <tr>
+        <th scope="col">Namn</th>
+        <th scope="col">Status</th>
+        <th scope="col">Ändra status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each this.pickupLocations as |location|}}
+        <tr>
+          <td>{{location.nameSv}}</td>
+          <td>{{if location.is_available "Tillgänglig" "Inte tillgänglig"}}</td>
+          <td>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              disabled={{location.isSaving}}
+              aria-label="Gör {{location.nameSv}} {{if location.is_available "otillgänglig" "tillgänglig"}}"
+              {{on "click" (fn this.togglePickupLocation location)}}
+            >
+              {{if location.is_available "Gör otillgänglig" "Gör tillgänglig"}}
+            </button>
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>
