@@ -237,7 +237,10 @@ as |form|>
             {{/if}}
           </td>
         </tr>
-        {{#if (eq (get (find-by "id" order.orderTypeId orderTypes) 'label') 'photocopy')}}
+        {{#if (or
+          (eq (get (find-by "id" order.orderTypeId orderTypes) 'label') 'photocopy')
+          (eq (get (find-by "id" order.orderTypeId orderTypes) 'label') 'loan')
+        )}}
           <tr titel="Import-id">
             <th>Import-id</th>
             <td>
