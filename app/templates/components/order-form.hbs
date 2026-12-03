@@ -665,7 +665,7 @@ as |form|>
             {{#if isEditing}}
               <form.element @controlType="text" @property="invoicingId" />
             {{else}}
-              /<ClipboardText @text={{order.invoicingId}} />
+              <ClipboardText @text={{order.invoicingId}} />
             {{/if}}
           </td>
         </tr>
